@@ -19,37 +19,28 @@ class Program
     {
         string[] itemNames = {"Arc", "Épée en diamant", "Lance-pierres", "Bouclier"};
         int[] itemQuantities = { 4, 1, 3, 6 };
-        int[] itemValues = { 10, 500, 2, 6 };
+        int[] itemValues = { 10, 2, 6, 500};
         int totalNbItems = 0;
         int totalValueItems = 0;
+        int mostExpensiveIndex = 0;
         string mostExpensive = "";
 
         for (int i = 0; i < itemNames.Length; i++)
         {
-            Console.WriteLine($"Nom de l'item : {itemNames[i]} - Quantité dans l'inventaire : {itemQuantities[i]} - Valeur individuelle : {itemValues[i]}");
-        }
-        foreach(int nb in itemQuantities)
-        {
-            totalNbItems += nb;
-        }
-        foreach (int value in itemValues)
-        {
-            totalValueItems += value;
+            Console.WriteLine($"Nom de l'item : {itemNames[i]} - Quantité dans l'inventaire : {itemQuantities[i]} - Valeur individuelle : {itemValues[i]} pièces d'or");
+            totalNbItems += itemQuantities[i];
+            totalValueItems += itemValues[i] * itemQuantities[i];
+            if (itemValues[mostExpensiveIndex] < itemValues[i])
+            {
+                mostExpensiveIndex = i;
+                mostExpensive = itemNames[mostExpensiveIndex];
+                Console.WriteLine(itemValues[i]);
+                Console.WriteLine(mostExpensive);
+
+            }
         }
 
         Console.WriteLine($"Nombre total d'items : {totalNbItems}, Valeur totale de l'équipement : {totalValueItems}");
-
-        for(int j = 0; j<itemValues.Length; j++)
-        {
-            foreach(int value in itemValues)
-            {
-                if (itemValues[j] > value)
-                {
-                    mostExpensive = itemNames[j];
-                    Console.WriteLine(value);
-                }
-            }
-        }
         Console.WriteLine($"L'item le plus cher est : {mostExpensive}");
     }
 }
